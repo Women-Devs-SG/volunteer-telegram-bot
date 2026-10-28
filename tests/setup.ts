@@ -22,7 +22,7 @@ beforeAll(async () => {
     
     await db.execute(sql`
       DO $$ BEGIN
-        CREATE TYPE event_format AS ENUM('moderated_discussion', 'conference', 'talk', 'hangout', 'meeting', 'external_speaker', 'newsletter', 'social_media_campaign', 'coding_project', 'workshop', 'panel', 'others');
+        CREATE TYPE event_format AS ENUM('conference', 'talk', 'hangout', 'meeting', 'external_speaker', 'newsletter', 'social_media_campaign', 'coding_project', 'workshop', 'panel', 'others');
       EXCEPTION
         WHEN duplicate_object THEN null;
       END $$;
