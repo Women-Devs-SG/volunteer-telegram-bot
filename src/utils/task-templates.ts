@@ -68,7 +68,6 @@ const REQUIRED_BY_FORMAT: Record<Event['format'] | 'default', string[]> = {
   others: ['Poster Making', 'Pre-event Marketing', 'Post-event Marketing'],
   meeting: ['Date Confirmation', 'Venue Coordination', 'Post-event Marketing'],
   hangout: ['Date Confirmation', 'Venue Coordination', 'Post-event Marketing'],
-  moderated_discussion: ['Poster Making', 'Pre-event Marketing', 'Post-event Marketing', 'Moderation', 'Topic Preparation'],
   newsletter: ['Contribute Article', 'Review and Editing'],
   social_media_campaign: ['Content Planning', 'Poster Making'],
   coding_project: [

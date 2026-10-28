@@ -1,4 +1,5 @@
 // Type adapters for compatibility between Drizzle and existing code
+import type { EventFormat } from './utils/event-formats';
 import type { Volunteer as DrizzleVolunteer, Event as DrizzleEvent, Task as DrizzleTask, TaskAssignment as DrizzleTaskAssignment } from './schema';
 
 // Updated types for new schema
@@ -18,8 +19,7 @@ export interface Event {
   id: number;
   title: string;
   date: string;
-  format: 'moderated_discussion' | 'conference' | 'talk' | 'hangout' | 'meeting' | 
-          'external_speaker' | 'newsletter' | 'social_media_campaign' | 'coding_project' | 'workshop' | 'panel' | 'others';
+  format: EventFormat;
   status: 'planning' | 'published' | 'completed' | 'cancelled';
   venue?: string | null;
   details?: string;
