@@ -1,6 +1,7 @@
 import { eq, and, ne, sql } from 'drizzle-orm';
 import { db } from './drizzle';
 import { volunteers, events, tasks, taskAssignments, admins } from './schema';
+import type { EventFormat } from './utils/event-formats';
 import type { NewVolunteer, NewEvent, NewTask, NewTaskAssignment } from './schema';
 
 // Updated types for new schema
@@ -20,8 +21,7 @@ interface Event {
   id: number;
   title: string;
   date: string;
-  format: 'moderated_discussion' | 'conference' | 'talk' | 'hangout' | 'meeting' | 
-          'external_speaker' | 'newsletter' | 'social_media_campaign' | 'coding_project' | 'workshop' | 'panel' | 'others';
+  format: EventFormat;
   status: 'planning' | 'published' | 'completed' | 'cancelled';
   venue?: string | null;
   details?: string;

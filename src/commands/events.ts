@@ -10,6 +10,7 @@ import {
   sortEventsByDate
 } from '../utils';
 
+import { EVENT_FORMAT_VALUES, FALLBACK_FORMAT_EMOJI, formatEmoji, formatEventFormatOptions } from '../utils/event-formats';
 import { getRequiredTasks, getAllTaskTemplates, formatTaskTemplatesForSelection } from '../utils/task-templates';
 
 // Store conversation state for interactive wizards
@@ -405,17 +406,7 @@ export const handleEventWizard = async (ctx: Context) => {
       await ctx.reply(
         '**Step 3/6:** What is the event format?\n\n' +
         'Please choose one:\n' +
-        '• `talk` - Single speaker presentation\n' +
-        '• `workshop` - Interactive learning session\n' +
-        '• `moderated_discussion` - Facilitated discussion\n' +
-        '• `conference` - Large-scale conference\n' +
-        '• `hangout` - Casual social gathering\n' +
-        '• `meeting` - Formal meeting\n' +
-        '• `external_speaker` - Event with external speaker\n' +
-        '• `newsletter` - Newsletter content creation\n' +
-        '• `social_media_campaign` - Social media campaign\n' +
-        '• `coding_project` - Open-source or internal coding project\n' +
-        '• `others` - Other event type\n\n' +
+        formatEventFormatOptions() + '\n\n' +
         'Type the format name (e.g., "workshop")',
         { parse_mode: 'Markdown' }
       );
@@ -423,11 +414,7 @@ export const handleEventWizard = async (ctx: Context) => {
 
     case 'format':
       const format = text.toLowerCase().replace(/\s+/g, '_') as Event['format'];
-      const validFormats = ['workshop', 'panel', 'conference', 'talk', 'hangout', 'meeting', 
-                           'external_speaker', 'newsletter', 'social_media_campaign', 'coding_project',
-                           'moderated_discussion', 'others'];
-      
-      if (!validFormats.includes(format)) {
+      if (!EVENT_FORMAT_VALUES.includes(format)) {
         await ctx.reply('❌ Invalid format. Please choose from the available options.');
         return;
       }
@@ -685,24 +672,10 @@ export const listEventsCommand = async (ctx: CommandContext<Context>) => {
   }
 
   let message = '📅 <b>Planning & Published Events:</b>\n\n';
-  const formatEmoji: Record<string, string> = {
-    talk: '🎤',
-    workshop: '🛠️',
-    moderated_discussion: '🗣️',
-    conference: '🏛️',
-    hangout: '☕',
-    meeting: '📎',
-    external_speaker: '🌐',
-    newsletter: '📰',
-    social_media_campaign: '📣',
-    coding_project: '💻',
-    panel: '👥',
-    others: '📌',
-  };
   
   for (const event of sortedEvents) {
     const tasks = await DrizzleDatabaseService.getEventTasks(event.id);
-    const emoji = formatEmoji[event.format] || '📌';
+    const emoji = formatEmoji[event.format] || FALLBACK_FORMAT_EMOJI;
     const dateText = isTbdDateIso(event.date) ? 'TBD' : formatHumanDate(event.date);
 
     // Count unassigned tasks by checking task assignments
